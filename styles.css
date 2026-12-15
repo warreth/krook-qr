@@ -1,0 +1,290 @@
+/* Palette and rhythm follow the MelodyBrain site tokens: light canvas,
+   white surface, one teal accent, system font. The QR stage always stays
+   white with black modules so scanners can read it in both themes. */
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-hairline: #E2E8F0;
+  --border-input: #64748B;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-contrast: #FFFFFF;
+
+  --status-red-ink: #B91C1C;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 12px;
+  --shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg-canvas: #0C0E12;
+    --bg-surface: #13171E;
+    --bg-subtle: #1A2029;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-input: #94A3B8;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+
+    --accent: #14B8A6;
+    --accent-hover: #0D9488;
+    --accent-contrast: #0C0E12;
+
+    --status-red-ink: #F87171;
+
+    --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus-visible {
+  top: 0;
+}
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: start center;
+  padding: 2rem 1rem 3rem;
+}
+
+.panel {
+  width: min(100%, 34rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-surface);
+  padding: 1.75rem;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qr-mark {
+  color: var(--accent);
+  flex: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  margin: 0.6rem 0 0;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+form {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--border-input);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+#plaatscode {
+  min-height: 3.75rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.field-inline {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.field-inline label {
+  margin-bottom: 0;
+  padding-bottom: 0.65rem;
+}
+
+.field-inline input[type="text"] {
+  width: 7rem;
+  flex: none;
+  text-align: center;
+  font-weight: 600;
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--status-red-ink);
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  color: var(--status-red-ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+button.primary {
+  cursor: pointer;
+  margin-top: 1rem;
+  min-height: 3.5rem;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+button.primary:hover {
+  background: var(--accent-hover);
+}
+
+button.primary:active {
+  background: var(--accent-hover);
+}
+
+a {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.qr-wrap {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.qr-stage {
+  width: min(80vw, 20rem);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.qr-empty {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+#qr-code {
+  width: 100%;
+}
+
+#qr-code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-caption {
+  margin: 1rem 0 0.25rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+#qr-url {
+  display: block;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+
+@media (max-width: 30rem) {
+  .page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .qr-stage {
+    width: min(72vw, 17rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+}

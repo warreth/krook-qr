@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krook QR</title>
+  <meta name="description" content="Maak een grote QR-code van je plaatscode om in te checken in Bib De Krook in Gent.">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/qrcode-generator.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#plaatscode">Direct naar invoer</a>
+  <main class="page">
+    <section class="panel" aria-labelledby="titel">
+      <header class="panel-head">
+        <svg class="qr-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="12" height="12" fill="currentColor"/>
+          <rect x="5" y="5" width="6" height="6" fill="#FFFFFF"/>
+          <rect x="7" y="7" width="2" height="2" fill="currentColor"/>
+          <rect x="20" y="2" width="12" height="12" fill="currentColor"/>
+          <rect x="23" y="5" width="6" height="6" fill="#FFFFFF"/>
+          <rect x="25" y="7" width="2" height="2" fill="currentColor"/>
+          <rect x="2" y="20" width="12" height="12" fill="currentColor"/>
+          <rect x="5" y="23" width="6" height="6" fill="#FFFFFF"/>
+          <rect x="7" y="25" width="2" height="2" fill="currentColor"/>
+          <rect x="20" y="20" width="5" height="5" fill="currentColor"/>
+          <rect x="27" y="27" width="5" height="5" fill="currentColor"/>
+          <rect x="20" y="27" width="5" height="5" fill="currentColor"/>
+          <rect x="27" y="20" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <h1 id="titel">Krook QR</h1>
+      </header>
+      <p class="intro">Maak een QR-code van je plaatscode voor Bib De Krook.</p>
+
+      <form id="qr-form" novalidate>
+        <div class="field">
+          <label for="plaatscode">Plaatscode</label>
+          <input id="plaatscode" name="plaatscode" type="text" autocomplete="off"
+                 autocapitalize="off" spellcheck="false" enterkeyhint="done"
+                 placeholder="Bijvoorbeeld 2P302" aria-describedby="plaatscode-hulp plaatscode-fout">
+          <p class="hint" id="plaatscode-hulp">Staat op je reservering.</p>
+          <p class="field-error" id="plaatscode-fout" role="alert" hidden></p>
+        </div>
+
+        <div class="field field-inline">
+          <label for="locatiecode">Code in je link</label>
+          <input id="locatiecode" name="locatiecode" type="text" value="20" autocomplete="off"
+                 autocapitalize="off" spellcheck="false" aria-describedby="locatiecode-hulp locatiecode-fout">
+        </div>
+        <p class="hint" id="locatiecode-hulp">Standaard 20, zoals in de Bookaplace-link. Staat er een ander nummer in jouw link, pas dit dan aan. Je mag ook de volledige link plakken in plaats van alleen je plaatscode.</p>
+        <p class="field-error" id="locatiecode-fout" role="alert" hidden></p>
+
+        <button class="primary" type="submit">Maak QR-code</button>
+      </form>
+
+      <div class="qr-wrap">
+        <div class="qr-stage" id="qr-stage">
+          <p class="qr-empty" id="qr-empty">Hier verschijnt je QR-code.</p>
+          <div id="qr-code" hidden></div>
+        </div>
+        <div id="qr-result" hidden>
+          <p class="qr-caption">Scan deze code met de Bookaplace-app.</p>
+          <a id="qr-url" href="https://bookaplace.be/check-in/20/2P302" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
