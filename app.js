@@ -1,9 +1,10 @@
 (function () {
   'use strict';
 
-  // The value between /check-in/ and the place code. It is shown in its own
-  // field with the value 20 so it stays visible and adjustable, because
-  // what that number means is not certain.
+  // The value between /check-in/ and the place code. It sits in the
+  // Advanced section with the default value 20, so the main flow stays
+  // just the place code. The value is still read on submit whether or
+  // not Advanced is open.
   function isFullCheckInUrl(input) {
     return /^https?:\/\//i.test(input)
       || /^bookaplace\.be\//i.test(input)
@@ -52,6 +53,10 @@
     var qrUrl = document.getElementById('qr-url');
 
     function showError(input, errorEl, message) {
+      var details = input.closest ? input.closest('details') : null;
+      if (details) {
+        details.open = true;
+      }
       errorEl.textContent = message;
       errorEl.hidden = false;
       input.setAttribute('aria-invalid', 'true');
