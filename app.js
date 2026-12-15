@@ -1,9 +1,9 @@
 (function () {
   'use strict';
 
-  // The value between /check-in/ and the place code. It sits in the
-  // Advanced section with the default value 20, so the main flow stays
-  // just the place code. The value is still read on submit whether or
+  // The value between /check-in/ and the place code. The location
+  // selector sets it (default 20, Gent De Krook), and the Advanced
+  // field can override it. The value is read on submit whether or
   // not Advanced is open.
   function isFullCheckInUrl(input) {
     return /^https?:\/\//i.test(input)
@@ -44,6 +44,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('qr-form');
     var placeInput = document.getElementById('placecode');
+    var locationSelect = document.getElementById('location');
     var locationInput = document.getElementById('locationcode');
     var placeError = document.getElementById('placecode-error');
     var locationError = document.getElementById('locationcode-error');
@@ -72,6 +73,22 @@
     function clearErrors() {
       clearError(placeInput, placeError);
       clearError(locationInput, locationError);
+    }
+
+    // The selector writes the location code into the Advanced field,
+    // and a matching Advanced code writes back into the selector.
+    // A code that is not in the list stays only in Advanced, so it
+    // still works as an override on submit. Either way the effective
+    // value read on submit is the Advanced field, passed unchanged
+    // to buildCheckInUrl.
+    function syncFromSelector() {
+      locationInput.value = locationSelect.value;
+      clearError(locationInput, locationError);
+    }
+
+    if (locationSelect) {
+      locationSelect.addEventListener('change', syncFromSelector);
+      locationInput.value = locationSelect.value;
     }
 
     form.addEventListener('submit', function (event) {
@@ -123,6 +140,15 @@
           clearError(placeInput, placeError);
         } else {
           clearError(locationInput, locationError);
+          if (locationSelect) {
+            var code = input.value.trim();
+            for (var i = 0; i < locationSelect.options.length; i++) {
+              if (locationSelect.options[i].value === code) {
+                locationSelect.value = code;
+                break;
+              }
+            }
+          }
         }
       });
     });

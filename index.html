@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krook QR</title>
-  <meta name="description" content="Turn your place code into a large QR code for checking in at Bib De Krook in Ghent.">
+  <meta name="description" content="Turn your place code into a large QR code for checking in at a Bookaplace location.">
   <meta name="theme-color" content="#0F766E">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -12,7 +12,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#placecode">Skip to input</a>
+  <a class="skip-link" href="#location">Skip to input</a>
   <main class="page">
     <section class="panel" aria-labelledby="title">
       <header class="panel-head">
@@ -33,9 +33,38 @@
         </svg>
         <h1 id="title">Krook QR</h1>
       </header>
-      <p class="intro">Turn your place code into a QR code for Bib De Krook.</p>
+      <p class="intro">Turn your place code into a check-in QR code.</p>
 
       <form id="qr-form" novalidate>
+        <div class="field">
+          <label for="location">Location</label>
+          <select id="location" name="location" aria-describedby="location-hint">
+            <option value="1">Brussel Muntpunt</option>
+            <option value="2">Genk Bibliotheek</option>
+            <option value="3">A-bib Permeke, Antwerp</option>
+            <option value="4">Brussel Sans Souci Elsene</option>
+            <option value="6">A-bib Luchtbal, Antwerp</option>
+            <option value="7">A-bib Linkeroever, Antwerp</option>
+            <option value="8">A-bib Berchem, Antwerp</option>
+            <option value="12">A-bib Borgerhout, Antwerp</option>
+            <option value="13">A-bib Deurne, Antwerp</option>
+            <option value="14">A-bib Rozemaai, Antwerp</option>
+            <option value="15">A-bib Hoboken, Antwerp</option>
+            <option value="16">A-bib Merksem, Antwerp</option>
+            <option value="17">A-bib Bist, Antwerp</option>
+            <option value="19">Brussel De Grid</option>
+            <option value="20" selected>Gent De Krook</option>
+            <option value="22">Waregem Bibliotheek</option>
+            <option value="24">Bibliotheek-infopunt Oostkamp</option>
+            <option value="25">Bibliotheek Kapellen</option>
+            <option value="27">Blokbar 't SAS - Jeugdraad As</option>
+            <option value="28">LDC De Leuning, Ruddervoorde</option>
+            <option value="29">LDC De Stip, Oostkamp</option>
+            <option value="30">Bibliotheek Kortrijk</option>
+          </select>
+          <p class="hint" id="location-hint">List from 15 December 2026. Paste the full Bookaplace link as your place code if yours is missing.</p>
+        </div>
+
         <div class="field">
           <label for="placecode">Place code</label>
           <input id="placecode" name="placecode" type="text" autocomplete="off"
@@ -52,7 +81,7 @@
             <input id="locationcode" name="locationcode" type="text" value="20" autocomplete="off"
                    autocapitalize="off" spellcheck="false" aria-describedby="locationcode-hint locationcode-error">
           </div>
-          <p class="hint" id="locationcode-hint">Default is 20, as in the Bookaplace link. If your link has a different number, change it here. You can also paste the full link instead of just your place code.</p>
+          <p class="hint" id="locationcode-hint">The number after /check-in/ in your Bookaplace link, for example 20 in .../check-in/20/2P302. Changing this overrides the location list.</p>
           <p class="field-error" id="locationcode-error" role="alert" hidden></p>
         </details>
 

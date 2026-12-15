@@ -120,7 +120,7 @@ h1 {
 form {
   margin-top: 1.5rem;
   display: grid;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 label {
@@ -129,7 +129,8 @@ label {
   margin-bottom: 0.4rem;
 }
 
-input[type="text"] {
+input[type="text"],
+select {
   width: 100%;
   min-height: 3rem;
   padding: 0.7rem 0.9rem;
@@ -140,6 +141,11 @@ input[type="text"] {
   font: inherit;
 }
 
+select {
+  cursor: pointer;
+  padding-right: 2.75rem;
+}
+
 #placecode {
   min-height: 3.75rem;
   font-size: 1.4rem;
@@ -148,7 +154,7 @@ input[type="text"] {
 }
 
 .advanced {
-  margin-top: 0.75rem;
+  margin-top: 0;
 }
 
 .advanced summary {
@@ -187,7 +193,8 @@ input::placeholder {
   opacity: 1;
 }
 
-input[aria-invalid="true"] {
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
   border-color: var(--status-red-ink);
 }
 
@@ -206,7 +213,7 @@ input[aria-invalid="true"] {
 
 button.primary {
   cursor: pointer;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   min-height: 3.5rem;
   width: 100%;
   padding: 0.9rem 1.25rem;

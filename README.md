@@ -1,18 +1,21 @@
 # Krook QR
 
-Turn your place code for Bib De Krook in Ghent into a large QR code. Scan it with the Bookaplace app to check in for your reservation.
+Turn your place code into a large QR code. Scan it with the Bookaplace app to check in for your reservation.
 
 ## How to use it
 
-1. Enter your place code, for example `2P302`.
-2. Choose **Create QR code**.
-3. Scan the QR code with the Bookaplace app.
+1. Choose your location. Gent De Krook is selected by default.
+2. Enter your place code, for example `2P302`.
+3. Choose **Create QR code**.
+4. Scan the QR code with the Bookaplace app.
 
-You can also paste the full Bookaplace link, for example `https://bookaplace.be/check-in/20/2P302`, and the site will make a QR code from that too. Your place code alone is enough. The site does not change capital letters and only trims spaces at the start and end.
+Spaces at the start and end are trimmed. Capital letters stay as you typed them.
 
-## About the 20 in the link
+## Locations and the number in the link
 
-Bookaplace links look like `https://bookaplace.be/check-in/20/2P302`. The `20` comes from that example link. What it stands for is not certain, so it sits in its own field, set to `20` by default. If your link has a different number, change the field. If you paste the full link, the field is ignored.
+Bookaplace links look like `https://bookaplace.be/check-in/20/2P302`. The number after `/check-in/` is the location code: `20` stands for Gent De Krook. The selector lists 22 public Bookaplace locations, from a snapshot on 15 December 2026.
+
+If your location is missing, paste the full Bookaplace link as your place code instead. You can also change the code under **Advanced**. When a full link is pasted, the selector and the Advanced code are ignored.
 
 ## Run it yourself
 
