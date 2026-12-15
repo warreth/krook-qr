@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="vendor/qrcode-generator.min.js" defer></script>
+  <script src="hours-data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -38,7 +39,7 @@
       <form id="qr-form" novalidate>
         <div class="field">
           <label for="location">Location</label>
-          <select id="location" name="location" aria-describedby="location-hint">
+          <select id="location" name="location" aria-describedby="location-hint hours-status">
             <option value="1">Brussel Muntpunt</option>
             <option value="2">Genk Bibliotheek</option>
             <option value="3">A-bib Permeke, Antwerp</option>
@@ -62,7 +63,9 @@
             <option value="29">LDC De Stip, Oostkamp</option>
             <option value="30">Bibliotheek Kortrijk</option>
           </select>
-          <p class="hint" id="location-hint">List from 15 December 2026. Paste the full Bookaplace link as your place code if yours is missing.</p>
+          <p class="hint" id="location-hint">List and opening hours from 15 December 2026. Paste the full Bookaplace link as your place code if yours is missing.</p>
+          <p class="hours-status" id="hours-status" aria-live="polite"></p>
+          <p class="field-error" id="hours-error" role="alert" hidden></p>
         </div>
 
         <div class="field">
@@ -101,6 +104,7 @@
     </section>
     <footer class="credits">
       <p><a href="https://github.com/warreth">Made by WarreTh</a></p>
+      <p class="disclaimer">Unofficial tool, not affiliated with Bookaplace, Bib De Krook or Stad Gent. Use it only for your own reservation.</p>
     </footer>
   </main>
 </body>

@@ -211,6 +211,17 @@ select[aria-invalid="true"] {
   font-size: 0.95rem;
 }
 
+.hours-status {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hours-status:empty {
+  display: none;
+}
+
 button.primary {
   cursor: pointer;
   margin-top: 0.5rem;
@@ -301,6 +312,12 @@ a {
 
 .credits p {
   margin: 0;
+}
+
+.credits .disclaimer {
+  max-width: 28rem;
+  margin: 0.35rem auto 0;
+  font-size: 0.82rem;
 }
 
 .credits a {
