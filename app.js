@@ -6,23 +6,32 @@
   var MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'];
 
-  // The value between /check-in/ and the place code. The location
-  // selector sets it (default 20, Gent De Krook), and the Advanced
-  // field can override it. The value is read on submit whether or
-  // not Advanced is open.
+  // The number between /check-in/ and the place code in a Bookaplace
+  // link. It comes from the selected location; the full link can
+  // still be pasted as the place code instead.
   function isFullCheckInUrl(input) {
     return /^https?:\/\//i.test(input)
       || /^bookaplace\.be\//i.test(input)
       || /^\/check-in\//i.test(input);
   }
 
+  function normalizePlaceInput(input) {
+    var text = String(input == null ? '' : input);
+    if (text.indexOf('/') === -1) {
+      return text.toUpperCase();
+    }
+    return text;
+  }
+
   function buildCheckInUrl(placeInput, locationCode) {
-    var input = String(placeInput == null ? '' : placeInput).trim();
+    var input = normalizePlaceInput(String(placeInput == null ? '' : placeInput).trim());
     if (!input) {
       return null;
     }
     if (/^https?:\/\//i.test(input)) {
-      return input;
+      return input.replace(/^https?/i, function (scheme) {
+        return scheme.toLowerCase();
+      });
     }
     if (/^bookaplace\.be\//i.test(input)) {
       return 'https://' + input;
@@ -198,6 +207,7 @@
     module.exports = {
       buildCheckInUrl: buildCheckInUrl,
       isFullCheckInUrl: isFullCheckInUrl,
+      normalizePlaceInput: normalizePlaceInput,
       getLocationCodeFromUrl: getLocationCodeFromUrl,
       getBrusselsParts: getBrusselsParts,
       getOpenState: getOpenState,
@@ -212,23 +222,19 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('qr-form');
-    var placeInput = document.getElementById('placecode');
+    var citySelect = document.getElementById('city');
     var locationSelect = document.getElementById('location');
-    var locationInput = document.getElementById('locationcode');
+    var placeInput = document.getElementById('placecode');
     var placeError = document.getElementById('placecode-error');
-    var locationError = document.getElementById('locationcode-error');
     var hoursStatus = document.getElementById('hours-status');
     var hoursError = document.getElementById('hours-error');
     var qrEmpty = document.getElementById('qr-empty');
     var qrCode = document.getElementById('qr-code');
     var qrResult = document.getElementById('qr-result');
     var qrUrl = document.getElementById('qr-url');
+    var allLocationOptions = Array.prototype.slice.call(locationSelect.options);
 
     function showError(input, errorEl, message) {
-      var details = input.closest ? input.closest('details') : null;
-      if (details) {
-        details.open = true;
-      }
       errorEl.textContent = message;
       errorEl.hidden = false;
       input.setAttribute('aria-invalid', 'true');
@@ -243,7 +249,6 @@
 
     function clearErrors() {
       clearError(placeInput, placeError);
-      clearError(locationInput, locationError);
       clearError(locationSelect, hoursError);
     }
 
@@ -259,7 +264,7 @@
     }
 
     function updateHoursStatus() {
-      var hours = hoursForCode(locationInput.value.trim());
+      var hours = hoursForCode(locationSelect.value);
       if (!hours) {
         hoursStatus.textContent = '';
         hoursStatus.removeAttribute('data-state');
@@ -276,46 +281,57 @@
       return state;
     }
 
-    // The selector writes the location code into the Advanced field,
-    // and a matching Advanced code writes back into the selector.
-    // A code that is not in the list stays only in Advanced, so it
-    // still works as an override on submit. Either way the effective
-    // value read on submit is the Advanced field, passed unchanged
-    // to buildCheckInUrl.
-    function syncFromSelector() {
-      locationInput.value = locationSelect.value;
-      clearError(locationInput, locationError);
+    function fillLocationsForCity(preferredCode) {
+      var city = citySelect.value;
+      var current = preferredCode || locationSelect.value;
+      var matches = allLocationOptions.filter(function (option) {
+        return option.getAttribute('data-city') === city;
+      });
+      locationSelect.innerHTML = '';
+      matches.forEach(function (option) {
+        locationSelect.appendChild(option);
+      });
+      var keep = matches.some(function (option) {
+        return option.value === current;
+      });
+      if (keep) {
+        locationSelect.value = current;
+      } else if (matches.length) {
+        locationSelect.value = matches[0].value;
+      }
+    }
+
+    citySelect.addEventListener('change', function () {
+      fillLocationsForCity();
       clearError(locationSelect, hoursError);
       resetQr();
       updateHoursStatus();
-    }
+    });
 
-    if (locationSelect) {
-      locationSelect.addEventListener('change', syncFromSelector);
-      locationInput.value = locationSelect.value;
-    }
+    locationSelect.addEventListener('change', function () {
+      clearError(locationSelect, hoursError);
+      resetQr();
+      updateHoursStatus();
+    });
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       clearErrors();
 
-      var place = placeInput.value.trim();
+      var place = normalizePlaceInput(placeInput.value.trim());
+      placeInput.value = place;
       if (!place) {
         showError(placeInput, placeError, 'Enter your place code.');
         return;
       }
 
-      var url = buildCheckInUrl(place, locationInput.value);
+      var url = buildCheckInUrl(place, locationSelect.value);
       if (!url) {
-        if (isFullCheckInUrl(place)) {
-          showError(placeInput, placeError, 'This is not a valid link. Paste the full Bookaplace link, or just your place code.');
-        } else {
-          showError(locationInput, locationError, 'Enter the code from your link here, or put 20 back.');
-        }
+        showError(placeInput, placeError, 'Enter your place code, or paste the full Bookaplace link.');
         return;
       }
 
-      var code = getLocationCodeFromUrl(url) || locationInput.value.trim();
+      var code = getLocationCodeFromUrl(url) || locationSelect.value;
       var hours = hoursForCode(code);
       if (hours) {
         var state = getOpenState(hours, new Date());
@@ -350,28 +366,20 @@
       qrUrl.href = url;
     });
 
-    [placeInput, locationInput].forEach(function (input) {
-      input.addEventListener('input', function () {
-        if (input === placeInput) {
-          clearError(placeInput, placeError);
-        } else {
-          clearError(locationInput, locationError);
-          clearError(locationSelect, hoursError);
-          if (locationSelect) {
-            var code = input.value.trim();
-            for (var i = 0; i < locationSelect.options.length; i++) {
-              if (locationSelect.options[i].value === code) {
-                locationSelect.value = code;
-                break;
-              }
-            }
-          }
-          resetQr();
-          updateHoursStatus();
+    placeInput.addEventListener('input', function () {
+      var normalized = normalizePlaceInput(placeInput.value);
+      if (normalized !== placeInput.value) {
+        var caret = placeInput.selectionStart;
+        placeInput.value = normalized;
+        if (typeof caret === 'number' && placeInput.setSelectionRange) {
+          placeInput.setSelectionRange(caret, caret);
         }
-      });
+      }
+      clearError(placeInput, placeError);
+      resetQr();
     });
 
+    fillLocationsForCity('20');
     updateHoursStatus();
     setInterval(updateHoursStatus, 30000);
   });

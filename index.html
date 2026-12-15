@@ -38,32 +38,47 @@
 
       <form id="qr-form" novalidate>
         <div class="field">
+          <label for="city">City</label>
+          <select id="city" name="city" aria-describedby="location-hint hours-status">
+            <option value="Antwerpen">Antwerpen</option>
+            <option value="As">As</option>
+            <option value="Brussels">Brussels</option>
+            <option value="Genk">Genk</option>
+            <option value="Gent" selected>Gent</option>
+            <option value="Kapellen">Kapellen</option>
+            <option value="Kortrijk">Kortrijk</option>
+            <option value="Oostkamp">Oostkamp</option>
+            <option value="Waregem">Waregem</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="location">Location</label>
           <select id="location" name="location" aria-describedby="location-hint hours-status">
-            <option value="1">Brussel Muntpunt</option>
-            <option value="2">Genk Bibliotheek</option>
-            <option value="3">A-bib Permeke, Antwerp</option>
-            <option value="4">Brussel Sans Souci Elsene</option>
-            <option value="6">A-bib Luchtbal, Antwerp</option>
-            <option value="7">A-bib Linkeroever, Antwerp</option>
-            <option value="8">A-bib Berchem, Antwerp</option>
-            <option value="12">A-bib Borgerhout, Antwerp</option>
-            <option value="13">A-bib Deurne, Antwerp</option>
-            <option value="14">A-bib Rozemaai, Antwerp</option>
-            <option value="15">A-bib Hoboken, Antwerp</option>
-            <option value="16">A-bib Merksem, Antwerp</option>
-            <option value="17">A-bib Bist, Antwerp</option>
-            <option value="19">Brussel De Grid</option>
-            <option value="20" selected>Gent De Krook</option>
-            <option value="22">Waregem Bibliotheek</option>
-            <option value="24">Bibliotheek-infopunt Oostkamp</option>
-            <option value="25">Bibliotheek Kapellen</option>
-            <option value="27">Blokbar 't SAS - Jeugdraad As</option>
-            <option value="28">LDC De Leuning, Ruddervoorde</option>
-            <option value="29">LDC De Stip, Oostkamp</option>
-            <option value="30">Bibliotheek Kortrijk</option>
+            <option value="1" data-city="Brussels">Brussel Muntpunt</option>
+            <option value="2" data-city="Genk">Genk Bibliotheek</option>
+            <option value="3" data-city="Antwerpen">A-bib Permeke</option>
+            <option value="4" data-city="Brussels">Brussel Sans Souci Elsene</option>
+            <option value="6" data-city="Antwerpen">A-bib Luchtbal</option>
+            <option value="7" data-city="Antwerpen">A-bib Linkeroever</option>
+            <option value="8" data-city="Antwerpen">A-bib Berchem</option>
+            <option value="12" data-city="Antwerpen">A-bib Borgerhout</option>
+            <option value="13" data-city="Antwerpen">A-bib Deurne</option>
+            <option value="14" data-city="Antwerpen">A-bib Rozemaai</option>
+            <option value="15" data-city="Antwerpen">A-bib Hoboken</option>
+            <option value="16" data-city="Antwerpen">A-bib Merksem</option>
+            <option value="17" data-city="Antwerpen">A-bib Bist</option>
+            <option value="19" data-city="Brussels">Brussel De Grid</option>
+            <option value="20" data-city="Gent" selected>Gent De Krook</option>
+            <option value="22" data-city="Waregem">Waregem Bibliotheek</option>
+            <option value="24" data-city="Oostkamp">Bibliotheek-infopunt Oostkamp</option>
+            <option value="25" data-city="Kapellen">Bibliotheek Kapellen</option>
+            <option value="27" data-city="As">Blokbar 't SAS - Jeugdraad As</option>
+            <option value="28" data-city="Oostkamp">LDC De Leuning (Ruddervoorde)</option>
+            <option value="29" data-city="Oostkamp">LDC De Stip (Oostkamp)</option>
+            <option value="30" data-city="Kortrijk">Bibliotheek Kortrijk</option>
           </select>
-          <p class="hint" id="location-hint">List and opening hours from 15 December 2026. Paste the full Bookaplace link as your place code if yours is missing.</p>
+          <p class="hint" id="location-hint">List and opening hours from 15 December 2026. Missing location? Paste the full Bookaplace link as your place code.</p>
           <p class="hours-status" id="hours-status" aria-live="polite"></p>
           <p class="field-error" id="hours-error" role="alert" hidden></p>
         </div>
@@ -71,22 +86,11 @@
         <div class="field">
           <label for="placecode">Place code</label>
           <input id="placecode" name="placecode" type="text" autocomplete="off"
-                 autocapitalize="off" spellcheck="false" enterkeyhint="done"
+                 autocapitalize="characters" spellcheck="false" enterkeyhint="done"
                  placeholder="For example, 2P302" aria-describedby="placecode-hint placecode-error">
-          <p class="hint" id="placecode-hint">It's on your reservation.</p>
+          <p class="hint" id="placecode-hint">It's on your reservation. Letters become uppercase.</p>
           <p class="field-error" id="placecode-error" role="alert" hidden></p>
         </div>
-
-        <details class="advanced">
-          <summary>Advanced</summary>
-          <div class="field field-inline">
-            <label for="locationcode">Code in your link</label>
-            <input id="locationcode" name="locationcode" type="text" value="20" autocomplete="off"
-                   autocapitalize="off" spellcheck="false" aria-describedby="locationcode-hint locationcode-error">
-          </div>
-          <p class="hint" id="locationcode-hint">The number after /check-in/ in your Bookaplace link, for example 20 in .../check-in/20/2P302. Changing this overrides the location list.</p>
-          <p class="field-error" id="locationcode-error" role="alert" hidden></p>
-        </details>
 
         <button class="primary" type="submit">Create QR code</button>
       </form>
@@ -103,7 +107,7 @@
       </div>
     </section>
     <footer class="credits">
-      <p><a href="https://github.com/warreth">Made by WarreTh</a></p>
+      <p><a href="https://github.com/warreth/krook-qr">Made by WarreTh on GitHub</a></p>
       <p class="disclaimer">Unofficial tool, not affiliated with Bookaplace, Bib De Krook or Stad Gent. Use it only for your own reservation.</p>
     </footer>
   </main>

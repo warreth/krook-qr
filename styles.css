@@ -153,41 +153,6 @@ select {
   letter-spacing: 0.04em;
 }
 
-.advanced {
-  margin-top: 0;
-}
-
-.advanced summary {
-  cursor: pointer;
-  min-height: 2.75rem;
-  padding: 0.75rem 0;
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.advanced summary:hover {
-  color: var(--text-primary);
-}
-
-.field-inline {
-  display: flex;
-  align-items: end;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-
-.field-inline label {
-  margin-bottom: 0;
-  padding-bottom: 0.65rem;
-}
-
-.field-inline input[type="text"] {
-  width: 7rem;
-  flex: none;
-  text-align: center;
-  font-weight: 600;
-}
-
 input::placeholder {
   color: var(--text-secondary);
   opacity: 1;
