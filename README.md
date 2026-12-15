@@ -1,25 +1,25 @@
 # Krook QR
 
-Maak van je plaatscode in Bib De Krook (Gent) een grote QR-code. Scan die code met de Bookaplace-app om in te checken bij je reservering.
+Turn your place code for Bib De Krook in Ghent into a large QR code. Scan it with the Bookaplace app to check in for your reservation.
 
-## Zo gebruik je het
+## How to use it
 
-1. Vul je plaatscode in, bijvoorbeeld `2P302`.
-2. Tik op **Maak QR-code**.
-3. Scan de QR-code met de Bookaplace-app.
+1. Enter your place code, for example `2P302`.
+2. Choose **Create QR code**.
+3. Scan the QR code with the Bookaplace app.
 
-Plak je liever de volledige link uit Bookaplace, bijvoorbeeld `https://bookaplace.be/check-in/20/2P302`, dan maakt de site daar ook een QR-code van. Alleen je plaatscode volstaat ook. De site verandert hoofdletters niet en haalt alleen spaties aan het begin en einde weg.
+You can also paste the full Bookaplace link, for example `https://bookaplace.be/check-in/20/2P302`, and the site will make a QR code from that too. Your place code alone is enough. The site does not change capital letters and only trims spaces at the start and end.
 
-## Over de 20 in de link
+## About the 20 in the link
 
-De link heeft de vorm `https://bookaplace.be/check-in/20/2P302`. Wat die `20` precies is, is niet zeker. Het kan een locatie of een verdieping zijn. Daarom staat de `20` in een eigen veld met die waarde als standaard. Staat er in jouw link een ander nummer, pas het veld dan aan. Plak je de volledige link, dan wordt dat veld overgeslagen.
+Bookaplace links look like `https://bookaplace.be/check-in/20/2P302`. The `20` comes from that example link. What it stands for is not certain, so it sits in its own field, set to `20` by default. If your link has a different number, change the field. If you paste the full link, the field is ignored.
 
-## Zelf gebruiken
+## Run it yourself
 
-Open `index.html` in je browser, of serveer de map met een statische server:
+Open `index.html` in your browser, or serve the folder with a static server:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Er is geen backend, geen account en geen build nodig. Alles gebeurt in je browser.
+No backend, account, or build step. Everything happens in your browser.
