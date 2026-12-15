@@ -42,10 +42,10 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('qr-form');
-    var placeInput = document.getElementById('plaatscode');
-    var locationInput = document.getElementById('locatiecode');
-    var placeError = document.getElementById('plaatscode-fout');
-    var locationError = document.getElementById('locatiecode-fout');
+    var placeInput = document.getElementById('placecode');
+    var locationInput = document.getElementById('locationcode');
+    var placeError = document.getElementById('placecode-error');
+    var locationError = document.getElementById('locationcode-error');
     var qrEmpty = document.getElementById('qr-empty');
     var qrCode = document.getElementById('qr-code');
     var qrResult = document.getElementById('qr-result');
@@ -75,16 +75,16 @@
 
       var place = placeInput.value.trim();
       if (!place) {
-        showError(placeInput, placeError, 'Vul je plaatscode in.');
+        showError(placeInput, placeError, 'Enter your place code.');
         return;
       }
 
       var url = buildCheckInUrl(place, locationInput.value);
       if (!url) {
         if (isFullCheckInUrl(place)) {
-          showError(placeInput, placeError, 'Deze invoer is geen geldige link. Plak de volledige Bookaplace-link of alleen je plaatscode.');
+          showError(placeInput, placeError, 'This is not a valid link. Paste the full Bookaplace link, or just your place code.');
         } else {
-          showError(locationInput, locationError, 'Vul hier de code uit je link in, of zet er weer 20 in.');
+          showError(locationInput, locationError, 'Enter the code from your link here, or put 20 back.');
         }
         return;
       }
@@ -95,7 +95,7 @@
         qr.addData(url, 'Byte');
         qr.make();
       } catch (err) {
-        showError(placeInput, placeError, 'Deze invoer is te lang voor een QR-code. Gebruik alleen je plaatscode.');
+        showError(placeInput, placeError, 'This input is too long for a QR code. Use just your place code.');
         return;
       }
 
@@ -103,7 +103,7 @@
         cellSize: 8,
         margin: 24,
         scalable: true,
-        alt: 'QR-code voor ' + url
+        alt: 'QR code for ' + url
       });
       qrCode.hidden = false;
       qrEmpty.hidden = true;
